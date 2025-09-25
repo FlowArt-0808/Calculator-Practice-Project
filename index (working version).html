@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <script>
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (1). Functions //
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      let DelgetsDotorh = "";
+
+      function updateDisplay(value) {
+        display.innerHTML = value;
+      }
+
+      function store_number(uildel) {
+        const value = uildel.target.innerHTML;
+        DelgetsDotorh += value;
+        updateDisplay(DelgetsDotorh);
+      }
+
+      function setOperator(uildel) {
+        const value = uildel.target.innerHTML;
+        if (value === "×") DelgetsDotorh += "*";
+        else if (value === "÷") DelgetsDotorh += "/";
+        else DelgetsDotorh += value;
+        updateDisplay(DelgetsDotorh);
+      }
+
+      function equal() {
+        try {
+          let result = Function("return " + DelgetsDotorh)();
+          updateDisplay(result);
+          DelgetsDotorh = result.toString();
+        } catch {
+          updateDisplay("Error");
+          DelgetsDotorh = "";
+        }
+      }
+
+      function clear() {
+        DelgetsDotorh = "";
+        updateDisplay("0");
+      }
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (2). Declaration of variables and their values //
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      const overall = document.createElement("div");
+      const calculator = document.createElement("div");
+      const outermost_section = document.createElement("div");
+      const result_section = document.createElement("div");
+      const result_display_rectangle = document.createElement("div");
+      const the_rest_of_section = document.createElement("div");
+
+      const display = document.createElement("h1");
+
+      const first_row_section = document.createElement("div");
+      const second_row_section = document.createElement("div");
+      const third_row_section = document.createElement("div");
+      const fourth_row_section = document.createElement("div");
+      const fifth_row_section = document.createElement("div");
+
+      const button_number_0 = document.createElement("button");
+      const button_number_1 = document.createElement("button");
+      const button_number_2 = document.createElement("button");
+      const button_number_3 = document.createElement("button");
+      const button_number_4 = document.createElement("button");
+      const button_number_5 = document.createElement("button");
+      const button_number_6 = document.createElement("button");
+      const button_number_7 = document.createElement("button");
+      const button_number_8 = document.createElement("button");
+      const button_number_9 = document.createElement("button");
+      const button_dot = document.createElement("button");
+      const operator_button_multiply = document.createElement("button");
+      const operator_button_add = document.createElement("button");
+      const operator_button_subtract = document.createElement("button");
+      const operator_button_divide = document.createElement("button");
+      const operator_button_equal = document.createElement("button");
+      const clear_button = document.createElement("button");
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (3). Giving style to the values (divs) of variables //
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      overall.classList.add("flex-center");
+      calculator.classList.add("calculator");
+      outermost_section.classList.add("outermost_section");
+      result_section.classList.add("result_section", "flex-center");
+      result_display_rectangle.classList.add("result_display_rectangle");
+      the_rest_of_section.classList.add("the_rest_of_section");
+
+      first_row_section.classList.add("row_section");
+      second_row_section.classList.add("row_section");
+      third_row_section.classList.add("row_section");
+      fourth_row_section.classList.add("row_section");
+      fifth_row_section.classList.add("row_section");
+
+      button_number_0.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_1.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_2.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_3.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_4.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_5.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_6.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_7.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_8.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_number_9.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      button_dot.classList.add(
+        "button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+
+      operator_button_multiply.classList.add(
+        "operator_button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      operator_button_add.classList.add(
+        "operator_button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      operator_button_subtract.classList.add(
+        "operator_button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      operator_button_divide.classList.add(
+        "operator_button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+
+      operator_button_equal.classList.add(
+        "medium_button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+      clear_button.classList.add(
+        "giant_button",
+        "flex-center",
+        "button_inside_content_style"
+      );
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (4). Div being inside another div section //
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      overall.appendChild(calculator);
+      calculator.appendChild(outermost_section);
+
+      outermost_section.appendChild(result_section);
+      result_section.appendChild(result_display_rectangle);
+      result_display_rectangle.appendChild(display);
+
+      outermost_section.appendChild(the_rest_of_section);
+
+      the_rest_of_section.appendChild(first_row_section);
+      the_rest_of_section.appendChild(second_row_section);
+      the_rest_of_section.appendChild(third_row_section);
+      the_rest_of_section.appendChild(fourth_row_section);
+      the_rest_of_section.appendChild(fifth_row_section);
+
+      first_row_section.appendChild(clear_button);
+      first_row_section.appendChild(operator_button_multiply);
+
+      second_row_section.appendChild(button_number_7);
+      second_row_section.appendChild(button_number_8);
+      second_row_section.appendChild(button_number_9);
+      second_row_section.appendChild(operator_button_add);
+
+      third_row_section.appendChild(button_number_4);
+      third_row_section.appendChild(button_number_5);
+      third_row_section.appendChild(button_number_6);
+      third_row_section.appendChild(operator_button_subtract);
+
+      fourth_row_section.appendChild(button_number_1);
+      fourth_row_section.appendChild(button_number_2);
+      fourth_row_section.appendChild(button_number_3);
+      fourth_row_section.appendChild(operator_button_divide);
+
+      fifth_row_section.appendChild(button_number_0);
+      fifth_row_section.appendChild(button_dot);
+      fifth_row_section.appendChild(operator_button_equal);
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (5). String inside div //
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      button_number_0.innerHTML = "0";
+      button_number_1.innerHTML = "1";
+      button_number_2.innerHTML = "2";
+      button_number_3.innerHTML = "3";
+      button_number_4.innerHTML = "4";
+      button_number_5.innerHTML = "5";
+      button_number_6.innerHTML = "6";
+      button_number_7.innerHTML = "7";
+      button_number_8.innerHTML = "8";
+      button_number_9.innerHTML = "9";
+
+      operator_button_add.innerHTML = "+";
+      operator_button_subtract.innerHTML = "-";
+      operator_button_multiply.innerHTML = "×";
+      operator_button_divide.innerHTML = "÷";
+      operator_button_equal.innerHTML = "=";
+      clear_button.innerHTML = "CLEAR";
+      button_dot.innerHTML = ".";
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (6). Onclick //
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      button_number_0.onclick = store_number;
+      button_number_1.onclick = store_number;
+      button_number_2.onclick = store_number;
+      button_number_3.onclick = store_number;
+      button_number_4.onclick = store_number;
+      button_number_5.onclick = store_number;
+      button_number_6.onclick = store_number;
+      button_number_7.onclick = store_number;
+      button_number_8.onclick = store_number;
+      button_number_9.onclick = store_number;
+      button_dot.onclick = store_number;
+
+      operator_button_add.onclick = setOperator;
+      operator_button_subtract.onclick = setOperator;
+      operator_button_multiply.onclick = setOperator;
+      operator_button_divide.onclick = setOperator;
+
+      operator_button_equal.onclick = equal;
+      clear_button.onclick = clear;
+
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+      // (7). Append overall
+      ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+      document.body.appendChild(overall);
+    </script>
+  </body>
+</html>
